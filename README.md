@@ -30,6 +30,14 @@ npm run preview  # sirve dist/
 
 `profile.portfolioUrl` apunta temporalmente a GitHub. Cuando exista el portafolio definitivo, cámbialo ahí (está marcado con un `TODO`).
 
+## Despliegue (GitHub Pages)
+
+La publicación la hace [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): en cada push a `main` compila el proyecto y sube `dist/`.
+
+Para que funcione, en **Settings → Pages** el *Source* debe ser **GitHub Actions**, no "Deploy from a branch". Servir la rama directamente publica el código fuente, y el navegador no sabe ejecutar `src/main.jsx`: se ve una página en blanco.
+
+`base` en [vite.config.js](vite.config.js) debe coincidir **exactamente** con el nombre del repositorio, respetando mayúsculas: `/tarjetaPresentacion_ArthurDev/`.
+
 ## Assets
 
 | Archivo | Ruta | Cómo reemplazarlo |

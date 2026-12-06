@@ -2,6 +2,14 @@
  * Única fuente de verdad del proyecto.
  * Si cambia un teléfono, un correo o una URL, se cambia AQUÍ y en ningún otro sitio.
  */
+
+/**
+ * Resuelve un archivo de `public/` contra la base del despliegue.
+ * En local `BASE_URL` es "/", y en GitHub Pages "/tarjetaPresentacion_ArthurDev/".
+ * Sin esto, "/images/foo.png" apuntaría a la raíz del dominio y daría 404.
+ */
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`.replace(/\/{2,}/g, "/");
+
 export const profile = {
   brand: "ArthurDev",
   name: "Arturo Cochea",
@@ -23,8 +31,8 @@ export const profile = {
   // Mientras tanto apunta a GitHub para no dejar un enlace roto.
   portfolioUrl: "https://github.com/arturo-24",
 
-  photoUrl: "/images/arturo-profile.png",
-  cvUrl: "/cv/Arturo-Cochea-CV.pdf",
+  photoUrl: asset("images/arturo-profile.png"),
+  cvUrl: asset("cv/Arturo-Cochea-CV.pdf"),
   cvFileName: "Arturo-Cochea-CV.pdf",
   vcardFileName: "Arturo-Cochea.vcf",
 };
