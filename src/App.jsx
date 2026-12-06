@@ -6,6 +6,7 @@ import { LinkList } from "./components/LinkList";
 import { ProfileHeader } from "./components/ProfileHeader";
 import { QrModal } from "./components/QrModal";
 import { SocialLinks } from "./components/SocialLinks";
+import { StatusBarScrim } from "./components/StatusBarScrim";
 import { TechStack } from "./components/TechStack";
 import { UtilityBar } from "./components/UtilityBar";
 import { profile } from "./data/profile";
@@ -44,6 +45,8 @@ export default function App() {
         <TechStack t={t} />
         <Footer t={t} />
       </main>
+
+      <StatusBarScrim />
 
       <QrModal open={qrOpen} onClose={closeQr} t={t} />
     </div>

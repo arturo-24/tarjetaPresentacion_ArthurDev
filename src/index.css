@@ -98,6 +98,32 @@
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
   }
 
+  /* Franja de la barra de estado en iOS: ver StatusBarScrim.jsx.
+     Mide 0 px donde no hay inset, así que es inocua fuera de iOS. */
+  .status-scrim {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 40;
+    /* 1.25x el inset: el 80 % superior es opaco y cubre justo la barra de
+       estado, y el 20 % restante se desvanece para que no quede un corte
+       duro. Al ser proporcional, mide 0 px cuando no hay inset: en
+       escritorio y en Android el velo sencillamente no existe. */
+    height: calc(env(safe-area-inset-top, 0px) * 1.25);
+    pointer-events: none;
+    background-color: var(--color-canvas-edge);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 80%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
+  }
+
   /* Vidrio esmerilado: deja que la aurora se filtre a través de la tarjeta */
   .glass-surface {
     background-color: rgba(14, 17, 24, 0.72);
