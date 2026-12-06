@@ -48,7 +48,4 @@ export default function App() {
       <QrModal open={qrOpen} onClose={closeQr} t={t} />
     </div>
   );
-  <div className="min-h-dvh pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
-  {/* Tu barra superior y contenido */}
-</div>
 }

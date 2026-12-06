@@ -1,10 +1,5 @@
 @import "tailwindcss";
-html, body {
-  background-color: #050507;
-  min-height: 100dvh;
-  margin: 0;
-  padding: 0;
-}
+
 /* ──────────────────────────────────────────────────────────────
    Design tokens — ArthurDev OLED identity
    Tailwind v4 reads @theme and emits utilities (bg-surface, etc.)
@@ -39,12 +34,19 @@ html, body {
 }
 
 @layer base {
+  /* El fondo va también en <html>: es el color que iOS Safari extiende por
+     las safe areas cuando el viewport es viewport-fit=cover. */
   html {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    background-color: var(--color-obsidian);
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
+    padding: 0;
     min-height: 100dvh;
     background-color: var(--color-obsidian);
     color: var(--color-text-primary);
