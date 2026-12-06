@@ -6,6 +6,9 @@
    ────────────────────────────────────────────────────────────── */
 @theme {
   --color-obsidian: #050507;
+  /* Tono medio de la aurora en su primera franja, medido en un iPhone 18 Pro.
+     Es el color del lienzo raíz: lo único que iOS pinta fuera del viewport. */
+  --color-canvas-edge: #0c1e2d;
   --color-surface: #0e1118;
   --color-surface-hover: #141923;
   --color-accent-cyan: #38bdf8;
@@ -34,13 +37,20 @@
 }
 
 @layer base {
-  /* El fondo va también en <html>: es el color que iOS Safari extiende por
-     las safe areas cuando el viewport es viewport-fit=cover. */
+  /* iOS Safari deja el viewport del layout DENTRO del área segura (714 de
+     874 pt en un iPhone 18 Pro, con env(safe-area-inset-top) = 0: ahí
+     viewport-fit=cover no surte efecto). Fuera de ese viewport solo se pinta
+     el background-COLOR que <body> propaga al lienzo raíz —medido en el
+     simulador—: ni una imagen de fondo, ni una capa position:fixed llegan.
+     Por eso body lleva el tono medio de la aurora y el obsidiana puro vive en
+     el contenedor de la app (bg-obsidian en App.jsx), que cubre el viewport
+     entero. Así la barra de estado continúa el degradado en vez de cortarlo
+     en negro, sin aclarar el fondo de la página. */
   html {
     margin: 0;
     padding: 0;
     min-height: 100dvh;
-    background-color: var(--color-obsidian);
+    background-color: var(--color-canvas-edge);
     -webkit-text-size-adjust: 100%;
   }
 
@@ -48,7 +58,7 @@
     margin: 0;
     padding: 0;
     min-height: 100dvh;
-    background-color: var(--color-obsidian);
+    background-color: var(--color-canvas-edge);
     color: var(--color-text-primary);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
